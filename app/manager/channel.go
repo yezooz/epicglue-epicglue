@@ -5,10 +5,10 @@ import (
 )
 
 type Channel interface {
-	Get(model.ChannelID) (*model.Channel, error)
+	Get(int64) (*model.Channel, error)
 	All() ([]model.Channel, error)
 
 	Create(model.Channel) (*model.Channel, error)
 	Update(model.Channel) (*model.Channel, error)
-	Delete(model.ChannelID) error
+	Delete(int64) error
 }

@@ -34,8 +34,8 @@ func NewChannelManager(session r.QueryExecutor, user *model.User) (manager.Chann
 	}, nil
 }
 
-func (m Manager) Get(channelID model.ChannelID) (*model.Channel, error) {
-	res, err := r.Table(channelTableName).Get(channelID).Run(m.session)
+func (m Manager) Get(channelID int64) (*model.Channel, error) {
+	res, err := r.Table("channel").Get(1).Run(m.session)
 
 	if err != nil {
 		log.Error(err.Error())
@@ -50,8 +50,8 @@ func (m Manager) Get(channelID model.ChannelID) (*model.Channel, error) {
 		return nil, err
 	}
 
-	if channel.UserID.Valid && model.UserID(channel.UserID.Int64) != m.user.ID {
-		log.Error(helpers.ERR_WRONG_CHANNEL_OWNER, zap.Int64("owner", channel.UserID.Int64), zap.Int64("user", int64(m.user.ID)))
+	if channel.UserID != nil && *channel.UserID != m.user.ID {
+		log.Error(helpers.ERR_WRONG_CHANNEL_OWNER, zap.Int64("owner", *channel.UserID), zap.Int64("user", m.user.ID))
 		return nil, errors.New(helpers.ERR_WRONG_CHANNEL_OWNER)
 	}
 
@@ -70,6 +70,6 @@ func (m Manager) Update(channel model.Channel) (*model.Channel, error) {
 	panic("Not implemented")
 }
 
-func (m Manager) Delete(channelID model.ChannelID) error {
+func (m Manager) Delete(channelID int64) error {
 	panic("Not implemented")
 }

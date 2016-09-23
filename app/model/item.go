@@ -4,7 +4,6 @@ import (
 	"crypto/sha256"
 	"fmt"
 	_ "github.com/jinzhu/gorm/dialects/postgres"
-	"github.com/yezooz/null"
 	"gitlab.com/epicglue/epicglue/app/helpers"
 	"time"
 )
@@ -12,22 +11,22 @@ import (
 var log = helpers.GetLogger("model")
 
 type Item struct {
-	ID          string `json:"id"`
+	ID          string `json:"id" gorethink:"id,omitempty"`
 	ItemContent `json:"content"`
-	ItemType    string      `json:"item_type"`
-	MediaType   string      `json:"media_type"`
-	Service     string      `json:"service"`
-	Title       null.String `json:"title,omitempty"`
-	Description null.String `json:"description,omitempty"`
-	Author      string      `json:"author"`
-	AuthorMedia *Media      `json:"author_media"`
-	Media       []*Media    `json:"media,omitempty"`
-	Location    *Location   `json:"location,omitempty"`
+	ItemType    string    `json:"item_type"`
+	MediaType   string    `json:"media_type"`
+	Service     string    `json:"service"`
+	Title       *string   `json:"title,omitempty"`
+	Description *string   `json:"description,omitempty"`
+	Author      string    `json:"author"`
+	AuthorMedia *Media    `json:"author_media"`
+	Media       []*Media  `json:"media,omitempty"`
+	Location    *Location `json:"location,omitempty"`
 	Links       `json:"links"`
 	Tags        []string   `json:"tags,omitempty"`
 	Visibility  string     `json:"-"`
-	Points      null.Int   `json:"point,omitempty"`
-	Comments    null.Int   `json:"comments,omitempty"`
+	Points      *int64     `json:"point,omitempty"`
+	Comments    *int64     `json:"comments,omitempty"`
 	IsRead      bool       `json:"is_read"`
 	IsGlued     bool       `json:"is_glued"`
 	Channels    []int64    `json:"channels,omitempty"`
@@ -39,8 +38,8 @@ type Item struct {
 
 func (i *Item) buildHash() string {
 	content_id := i.ItemContent.ID
-	if i.ItemContent.SecondaryID.Valid {
-		content_id = i.ItemContent.SecondaryID.String
+	if i.ItemContent.SecondaryID != nil {
+		content_id = *i.ItemContent.SecondaryID
 	}
 
 	hasher := sha256.New()

@@ -1,7 +1,6 @@
 package model
 
 import (
-	"github.com/yezooz/null"
 	"time"
 )
 
@@ -18,5 +17,5 @@ type Pipe struct {
 	IsActive  bool        `json:"-"`
 	IsHidden  bool        `json:"-"`
 	CreatedAt time.Time   `json:"-"`
-	UpdatedAt null.Time   `json:"-"`
+	UpdatedAt *time.Time  `json:"-"`
 }

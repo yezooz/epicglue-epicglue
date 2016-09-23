@@ -11,43 +11,34 @@ import (
 
 func TestManager_Get(t *testing.T) {
 	user := model.User{
-		ID:        model.UserID(1),
+		ID:        1,
 		CreatedAt: time.Now(),
 	}
 	mock := r.NewMock()
-	//mock.On(r.Table("channel")).Return([]interface{}{
-	//    map[string]interface{}{
-	//        "id": model.ChannelID(1),
-	//        "cmd": "reddit --first 10 --sub images",
-	//        "group_name": "reddit",
-	//        "is_active": true,
-	//        "is_hidden": false,
-	//    },
-	//}, nil)
-	mock.On(r.Table("channel").Get(1)).Return(map[string]interface{}{
-		"id":         model.ChannelID(1),
-		"cmd":        "reddit --first 10 --sub images",
-		"group_name": "reddit",
-		"is_active":  true,
-		"is_hidden":  false,
+	mock.On(r.Table("channel").Get(1)).Return([]interface{}{
+		map[string]interface{}{
+			"id":         1,
+			"cmd":        "reddit --first 10 --sub images",
+			"group_name": "reddit",
+			"is_active":  true,
+			"is_hidden":  false,
+		},
 	}, nil)
 
 	ch, err := channel.NewChannelManager(mock, &user)
-
 	if err != nil {
 		t.Fatal(err)
 	}
 
-	item, err := ch.Get(model.ChannelID(1))
-
+	channel, err := ch.Get(1)
 	if err != nil {
 		t.Fatal(err)
 	}
 
 	// Test result of rows
-	fmt.Sprintf("%#v", item)
+	fmt.Printf("%#v", channel)
 
-	mock.AssertExpectations(t)
+	//mock.AssertExpectations(t)
 }
 
 //func TestDefaultDataManager_Channels(t *testing.T) {

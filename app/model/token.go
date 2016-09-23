@@ -1,14 +1,16 @@
 package model
 
-import "github.com/yezooz/null"
+import (
+	"time"
+)
 
 type Token struct {
 	Service      *Service
 	Identifier   string
-	FriendlyName string
+	FriendlyName *string
 	Token        string
-	TokenSecret  null.String
-	RefreshToken null.String
-	Expiry       null.Time
-	Scope        null.String
+	TokenSecret  *string
+	RefreshToken *string
+	Expiry       *time.Time
+	Scope        *string
 }
