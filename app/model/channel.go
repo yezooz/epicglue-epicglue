@@ -16,13 +16,13 @@ type Channel struct {
 	ID               int64      `json:"id" gorethink:"id,omitempty"`
 	UserID           *int64     `json:"-" gorethink:"user_id,reference" gorethink_ref:"id"`
 	ServiceProfileID *int64     `json:"-" gorethink:"service_profile_id,reference" gorethink_ref:"id"`
-	Cmd              string     `json:"-"`
-	GroupName        string     `json:"group_name"`
-	Name             string     `json:"name"`
-	Description      *string    `json:"description,omitempty"`
-	IsActive         bool       `json:"-"`
-	IsHidden         bool       `json:"-"`
-	MinRefresh       int        `json:"-"`
-	CreatedAt        time.Time  `json:"-"`
-	UpdatedAt        *time.Time `json:"-"`
+	Cmd              string     `json:"-" gorethink:"cmd"`
+	GroupName        string     `json:"group_name" gorethink:"group_name"`
+	Name             string     `json:"name" gorethink:"name"`
+	Description      *string    `json:"description,omitempty"  gorethink:"description"`
+	IsActive         bool       `json:"-" gorethink:"is_active"`
+	IsHidden         bool       `json:"-" gorethink:"is_hidden"`
+	MinRefresh       int        `json:"-" gorethink:"min_refresh"`
+	CreatedAt        time.Time  `json:"-" gorethink:"created_at"`
+	UpdatedAt        *time.Time `json:"-" gorethink:"updated_at"`
 }

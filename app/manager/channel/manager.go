@@ -35,7 +35,7 @@ func NewChannelManager(session r.QueryExecutor, user *model.User) (manager.Chann
 }
 
 func (m Manager) Get(channelID int64) (*model.Channel, error) {
-	res, err := r.Table("channel").Get(1).Run(m.session)
+	res, err := r.Table(channelTableName).Get(channelID).Run(m.session)
 
 	if err != nil {
 		log.Error(err.Error())
