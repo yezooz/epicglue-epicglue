@@ -28,26 +28,12 @@ type Config struct {
 		LogLevel    string `json:"log_level,omitempty"`
 	} `json:"app"`
 	Db struct {
-		Host           string `json:"host"`
-		Name           string `json:"name"`
-		Pass           string `json:"pass"`
-		User           string `json:"user"`
-		Port           int64  `json:"port"`
-		MaxConnections int    `json:"max_connections"`
+		Hosts          []string `json:"hosts"`
+		Name           string   `json:"name"`
+		User           string   `json:"user"`
+		Pass           string   `json:"pass"`
+		MaxConnections int      `json:"max_connections"`
 	} `json:"db"`
-	Elasticsearch struct {
-		Hosts         []string `json:"hosts"`
-		Port          int      `json:"port"`
-		Protocol      string   `json:"protocol"`
-		DecayDuration int      `json:"decay_duration"`
-		SearchTimeout string   `json:"search_timeout"`
-	} `json:"elasticsearch"`
-	Redis struct {
-		Host           string `json:"host"`
-		IdleTimeout    int    `json:"idleTimeout"`
-		MaxConnections int    `json:"maxConnections"`
-		Port           int    `json:"port"`
-	} `json:"redis"`
 	API struct {
 		RequestLimit          int64 `json:"request_limit"`
 		RequestLimitKeyExpiry int64 `json:"request_limit_key_expiry"`

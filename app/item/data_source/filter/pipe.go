@@ -1,9 +1,9 @@
 package filter
 
 import (
-	"bitbucket.org/epicglue/api/helpers"
-	"bitbucket.org/epicglue/api/model"
 	"fmt"
+	"gitlab.com/epicglue/epicglue/app/helpers"
+	"gitlab.com/epicglue/epicglue/app/model"
 )
 
 type PipeFilter struct {
@@ -13,7 +13,7 @@ type PipeFilter struct {
 func (f *PipeFilter) BuildFilter() string {
 	list := []int64{}
 	for _, p := range f.Pipes {
-		list = append(list, p.Id)
+		list = append(list, p.ID)
 	}
 
 	if len(list) == 0 {

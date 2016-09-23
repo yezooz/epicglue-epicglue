@@ -4,13 +4,11 @@ import (
 	"gitlab.com/epicglue/epicglue/app/model"
 )
 
-type ChannelId int64
-
 type Channel interface {
-	ById(ChannelId) (*model.Channel, error)
+	Get(model.ChannelID) (*model.Channel, error)
 	All() ([]model.Channel, error)
 
-	Create(groupName string, name string, description *string) (*model.Channel, error)
-	Update(channelId ChannelId, groupName string, name string, description *string) (*model.Channel, error)
-	Delete(ChannelId) error
+	Create(model.Channel) (*model.Channel, error)
+	Update(model.Channel) (*model.Channel, error)
+	Delete(model.ChannelID) error
 }

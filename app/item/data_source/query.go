@@ -2,7 +2,7 @@ package data_source
 
 import (
 	"fmt"
-	"gitlab.com/epicglue/api/helpers"
+	"gitlab.com/epicglue/epicglue/app/helpers"
 	"strings"
 )
 

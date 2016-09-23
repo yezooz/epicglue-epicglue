@@ -2,7 +2,7 @@ package data_source
 
 import (
 	"fmt"
-	"gitlab.com/epicglue/api/item/data_source/filter"
+	"gitlab.com/epicglue/epicglue/app/item/data_source/filter"
 	"strings"
 )
 

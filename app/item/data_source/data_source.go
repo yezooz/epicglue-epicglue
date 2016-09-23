@@ -4,8 +4,8 @@ import (
 	"errors"
 	"fmt"
 	"github.com/Sirupsen/logrus"
-	"gitlab.com/epicglue/api/helpers"
-	"gitlab.com/epicglue/api/model"
+	"gitlab.com/epicglue/epicglue/app/helpers"
+	"gitlab.com/epicglue/epicglue/app/model"
 	"net/http"
 	"runtime/debug"
 	"strconv"
@@ -141,7 +141,7 @@ func (ds *DataSource) GetItemIds() []*model.Item {
 func (ds *DataSource) setItemIds(ids []string) {
 	for _, id := range ids {
 		ds.itemIds = append(ds.itemIds, &model.Item{
-			Id: id,
+			ID: id,
 		})
 	}
 }
@@ -157,7 +157,7 @@ func (ds *DataSource) GetBlacklistItemIds() []*model.Item {
 func (ds *DataSource) setBlacklistItemIds(ids []string) {
 	for _, id := range ids {
 		ds.blacklistItemIds = append(ds.blacklistItemIds, &model.Item{
-			Id: id,
+			ID: id,
 		})
 	}
 }
@@ -188,7 +188,7 @@ func (ds *DataSource) setPipes(pipes []string) {
 	for _, pipe := range pipes {
 		id, _ := strconv.ParseInt(pipe, 10, 64)
 		ds.pipes = append(ds.pipes, &model.Pipe{
-			Id: id,
+			ID: id,
 		})
 	}
 }

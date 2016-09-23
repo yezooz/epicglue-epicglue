@@ -1,12 +1,14 @@
 package model
 
 import (
-	"github.com/yezooz/null"
+	"time"
 )
 
+type UserID int64
+
 type User struct {
-	ID        int64     `json:"id" gorm:"primary_key"`
-	Devices   []*Device `json:"-"`
-	CreatedAt null.Time `json:"-"`
-	UpdatedAt null.Time `json:"-"`
+	ID        UserID     `json:"id" gorm:"primary_key"`
+	Devices   []*Device  `json:"-"`
+	CreatedAt time.Time  `json:"-"`
+	UpdatedAt *time.Time `json:"-"`
 }

@@ -32,7 +32,7 @@ func (ds *DataSource) LogFields() map[string]interface{} {
 	// Pipes
 	pipes := []string{}
 	for _, item := range ds.GetPipes() {
-		pipes = append(pipes, fmt.Sprintf("%d", item.Id))
+		pipes = append(pipes, fmt.Sprintf("%d", item.ID))
 	}
 	if len(pipes) > 0 {
 		fields[PARAM_PIPE] = strings.Join(pipes, ",")

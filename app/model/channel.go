@@ -12,10 +12,13 @@ import (
 // If User is null, channel is public
 //
 // ServiceProfile is optional for auto-populated channels, where client's token is needed
+
+type ChannelID int64
+
 type Channel struct {
-	ID               int64       `json:"id"`
-	UserID           null.Int    `json:"-"`
-	ServiceProfileID null.Int    `json:"-"`
+	ID               ChannelID   `json:"id" gorethink:"id,omitempty"`
+	UserID           null.Int    `json:"-" gorethink:"user_id,reference" gorethink_ref:"id"`
+	ServiceProfileID null.Int    `json:"-" gorethink:"service_profile_id,reference" gorethink_ref:"id"`
 	Cmd              null.String `json:"-"`
 	GroupName        string      `json:"group_name"`
 	Name             string      `json:"name"`
