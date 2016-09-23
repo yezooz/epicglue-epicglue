@@ -5,8 +5,8 @@ import (
 )
 
 type User struct {
-	ID        int64      `json:"id"`
-	Devices   []*Device  `json:"-"`
-	CreatedAt time.Time  `json:"-"`
-	UpdatedAt *time.Time `json:"-"`
+	ID        int64      `json:"id" gorethink:"id,omitempty"`
+	Devices   []*Device  `json:"-" gorethink:"devices"`
+	CreatedAt time.Time  `json:"-" gorethink:"created_at"`
+	UpdatedAt *time.Time `json:"-" gorethink:"updated_at"`
 }

@@ -40,6 +40,7 @@ func TestManager_Get(t *testing.T) {
 			"created_at": now,
 		},
 	}, nil)
+	mock.On(r.Table("channel").Get(int64(3))).Return(nil, nil)
 
 	ch, err := channel.NewChannelManager(mock, &user)
 	if err != nil {
@@ -72,6 +73,13 @@ func TestManager_Get(t *testing.T) {
 	assert.True(t, item.IsHidden)
 	assert.Nil(t, item.Description)
 	assert.Nil(t, item.UpdatedAt)
+
+	item, err = ch.Get(3)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	assert.Nil(t, item)
 }
 
 //func TestDefaultDataManager_Channels(t *testing.T) {

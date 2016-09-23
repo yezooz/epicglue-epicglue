@@ -46,12 +46,17 @@ func (m Manager) Get(channelID int64) (*model.Channel, error) {
 	err = res.One(&channel)
 
 	if err != nil {
-		log.Error(err.Error())
-		return nil, err
+		switch err {
+		case r.ErrEmptyResult:
+			return nil, nil
+		default:
+			log.Error(err.Error())
+			return nil, err
+		}
 	}
 
-	if channel.UserID != nil && *channel.UserID != m.user.ID {
-		log.Error(helpers.ERR_WRONG_CHANNEL_OWNER, zap.Int64("owner", *channel.UserID), zap.Int64("user", m.user.ID))
+	if channel.User != nil && channel.User.ID != m.user.ID {
+		log.Error(helpers.ERR_WRONG_CHANNEL_OWNER, zap.Int64("owner", channel.User.ID), zap.Int64("user", m.user.ID))
 		return nil, errors.New(helpers.ERR_WRONG_CHANNEL_OWNER)
 	}
 

@@ -13,16 +13,16 @@ import (
 // ServiceProfile is optional for auto-populated channels, where client's token is needed
 
 type Channel struct {
-	ID               int64      `json:"id" gorethink:"id,omitempty"`
-	UserID           *int64     `json:"-" gorethink:"user_id,reference" gorethink_ref:"id"`
-	ServiceProfileID *int64     `json:"-" gorethink:"service_profile_id,reference" gorethink_ref:"id"`
-	Cmd              string     `json:"-" gorethink:"cmd"`
-	GroupName        string     `json:"group_name" gorethink:"group_name"`
-	Name             string     `json:"name" gorethink:"name"`
-	Description      *string    `json:"description,omitempty"  gorethink:"description"`
-	IsActive         bool       `json:"-" gorethink:"is_active"`
-	IsHidden         bool       `json:"-" gorethink:"is_hidden"`
-	MinRefresh       int        `json:"-" gorethink:"min_refresh"`
-	CreatedAt        time.Time  `json:"-" gorethink:"created_at"`
-	UpdatedAt        *time.Time `json:"-" gorethink:"updated_at"`
+	ID               int64           `json:"id" gorethink:"id,omitempty"`
+	User             *User           `json:"-" gorethink:"user_id,reference" gorethink_ref:"id"`
+	ServiceProfileID *ServiceProfile `json:"-" gorethink:"service_profile_id,reference" gorethink_ref:"id"`
+	Cmd              string          `json:"-" gorethink:"cmd"`
+	GroupName        string          `json:"group_name" gorethink:"group_name"`
+	Name             string          `json:"name" gorethink:"name"`
+	Description      *string         `json:"description,omitempty"  gorethink:"description"`
+	IsActive         bool            `json:"-" gorethink:"is_active"`
+	IsHidden         bool            `json:"-" gorethink:"is_hidden"`
+	MinRefresh       int             `json:"-" gorethink:"min_refresh"`
+	CreatedAt        time.Time       `json:"-" gorethink:"created_at"`
+	UpdatedAt        *time.Time      `json:"-" gorethink:"updated_at"`
 }
