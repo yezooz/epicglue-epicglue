@@ -3,10 +3,9 @@ package api
 import (
 	"fmt"
 	"github.com/Sirupsen/logrus"
-	"github.com/dgrijalva/jwt-go"
 	"github.com/julienschmidt/httprouter"
+	. "gitlab.com/epicglue/epicglue/app/api/api/endpoints"
 	"gitlab.com/epicglue/epicglue/app/config"
-	"gitlab.com/epicglue/epicglue/app/connection/key_value_store/redis"
 	"gitlab.com/epicglue/epicglue/app/helpers"
 	"net/http"
 	"time"
@@ -18,18 +17,17 @@ const (
 )
 
 var (
-	log         = helpers.GetLogger("webserver")
-	conf        = config.LoadConfig()
-	redisClient = redis.NewRedis()
+	log  = helpers.GetLogger("webserver")
+	conf = config.LoadConfig()
 )
 
 func Run() {
 	router := httprouter.New()
 
-	router.GET(getPath("items"), Log(Auth(Limit(GetItems))))
-	router.PUT(getPath("items"), Log(Auth(Limit(AddItems))))
-	router.POST(getPath("items"), Log(Auth(Limit(UpdateItems))))
-	router.DELETE(getPath("items"), Log(Auth(DeleteItems)))
+	//router.GET(getPath("items"), Log(Auth(Limit(GetItems()))))
+	//router.PUT(getPath("items"), Log(Auth(Limit(AddItems))))
+	//router.POST(getPath("items"), Log(Auth(Limit(UpdateItems))))
+	//router.DELETE(getPath("items"), Log(Auth(DeleteItems)))
 	//router.POST(getPath("items/count"), Log(Auth(Limit(Counters))))
 
 	router.GET(getPath("channels"), Log(Auth(Limit(GetChannels))))
@@ -42,19 +40,15 @@ func Run() {
 	router.POST(getPath("pipe/:id"), Log(Auth(Limit(UpdatePipe))))
 	router.DELETE(getPath("pipe/:id"), Log(Auth(Limit(DeletePipe))))
 
-	router.POST(getPath("login"), Log(LoginByEmail))
-	router.POST(getPath("register/email"), Log(RegisterByEmail))
-	router.POST(getPath("register/service"), Log(RegisterByService))
-	router.POST(getPath("register/device"), Log(RegisterByDevice))
+	//router.POST(getPath("login"), Log(LoginByEmail))
+	//router.POST(getPath("register/email"), Log(RegisterByEmail))
+	//router.POST(getPath("register/service"), Log(RegisterByService))
+	//router.POST(getPath("register/device"), Log(RegisterByDevice))
 
-	router.GET(getPath("payment/plans"), Log(Plans))
-	router.POST(getPath("payment/pay"), Log(Auth(Pay)))
-	router.GET(getPath("payment/history"), Log(Auth(PaymentHistory)))
-
-	router.GET(getPath("me"), Log(Auth(Me)))
-	router.POST(getPath("feedback"), Log(Auth(Feedback)))
-	router.PUT(getPath("me/service"), Log(Auth(ConnectService)))
-	router.DELETE(getPath("me/service"), Log(Auth(DisconnectService)))
+	//router.GET(getPath("me"), Log(Auth(Me)))
+	//router.POST(getPath("feedback"), Log(Auth(Feedback)))
+	//router.PUT(getPath("me/service"), Log(Auth(ConnectService)))
+	//router.DELETE(getPath("me/service"), Log(Auth(DisconnectService)))
 
 	log.Info("Server starting...")
 
@@ -68,52 +62,52 @@ func getPath(url string) string {
 // Auth provides Token-based (JWT) auth
 func Auth(h httprouter.Handle) httprouter.Handle {
 	return func(w http.ResponseWriter, r *http.Request, ps httprouter.Params) {
-		token, err := jwt.Parse(r.Header.Get("Token"), func(token *jwt.Token) (interface{}, error) {
-			if _, ok := token.Method.(*jwt.SigningMethodHMAC); !ok {
-				return nil, fmt.Errorf("Unexpected signing method: %v", token.Header["alg"])
-			}
-
-			lookup := func(kind interface{}) (interface{}, error) {
-				return []byte(conf.App.Secret), nil
-			}
-
-			return lookup(token.Header["kind"])
-		})
-
-		if err != nil {
-			w.Header().Add("Content-type", "application/json")
-			w.WriteHeader(http.StatusUnauthorized)
-			w.Write([]byte(`{"error":"User Unknown", "code": 100}`))
-			return
-		}
-
-		if claims, ok := token.Claims.(jwt.MapClaims); ok && token.Valid {
-			um := user_manager.NewDefaultUserManager(int64(claims["userId"].(float64)))
-
-			if um == nil {
-				w.Header().Add("Content-type", "application/json")
-				w.WriteHeader(http.StatusUnauthorized)
-				w.Write([]byte(`{"error":"User Unknown", "code": 100}`))
-				return
-			}
-
-			if !um.IsTokenActive(token.Raw) {
-				w.Header().Add("Content-type", "application/json")
-				w.WriteHeader(http.StatusUnauthorized)
-				//w.Write([]byte(`{"error":"Token Invalid", "code": 101}`))
-				return
-			}
-
-			// TODO: use context instead
-			r.Header.Set("User", um.GetUser().Username)
-			r.Header.Set("UserId", fmt.Sprintf("%d", um.GetUser().Id))
-
-			h(w, r, ps)
-		} else {
-			w.Header().Add("Content-type", "application/json")
-			w.WriteHeader(http.StatusUnauthorized)
-			w.Write([]byte(`{"error":"User Unknown", "code": 100}`))
-		}
+		//    token, err := jwt.Parse(r.Header.Get("Token"), func(token *jwt.Token) (interface{}, error) {
+		//        if _, ok := token.Method.(*jwt.SigningMethodHMAC); !ok {
+		//            return nil, fmt.Errorf("Unexpected signing method: %v", token.Header["alg"])
+		//        }
+		//
+		//        lookup := func(kind interface{}) (interface{}, error) {
+		//            return []byte(conf.App.Secret), nil
+		//        }
+		//
+		//        return lookup(token.Header["kind"])
+		//    })
+		//
+		//    if err != nil {
+		//        w.Header().Add("Content-type", "application/json")
+		//        w.WriteHeader(http.StatusUnauthorized)
+		//        w.Write([]byte(`{"error":"User Unknown", "code": 100}`))
+		//        return
+		//    }
+		//
+		//    if claims, ok := token.Claims.(jwt.MapClaims); ok && token.Valid {
+		//        um := user_manager.NewDefaultUserManager(int64(claims["userId"].(float64)))
+		//
+		//        if um == nil {
+		//            w.Header().Add("Content-type", "application/json")
+		//            w.WriteHeader(http.StatusUnauthorized)
+		//            w.Write([]byte(`{"error":"User Unknown", "code": 100}`))
+		//            return
+		//        }
+		//
+		//        if !um.IsTokenActive(token.Raw) {
+		//            w.Header().Add("Content-type", "application/json")
+		//            w.WriteHeader(http.StatusUnauthorized)
+		//            //w.Write([]byte(`{"error":"Token Invalid", "code": 101}`))
+		//            return
+		//        }
+		//
+		//        // TODO: use context instead
+		//        r.Header.Set("User", um.GetUser().Username)
+		//        r.Header.Set("UserId", fmt.Sprintf("%d", um.GetUser().Id))
+		//
+		//        h(w, r, ps)
+		//    } else {
+		//        w.Header().Add("Content-type", "application/json")
+		//        w.WriteHeader(http.StatusUnauthorized)
+		//        w.Write([]byte(`{"error":"User Unknown", "code": 100}`))
+		//    }
 	}
 }
 
@@ -145,42 +139,42 @@ func Log(h httprouter.Handle) httprouter.Handle {
 // Limit does Rate-Limiting for endpoints
 func Limit(h httprouter.Handle) httprouter.Handle {
 	return func(w http.ResponseWriter, r *http.Request, ps httprouter.Params) {
-		now := time.Now()
-		token := r.Header.Get("Token")
-		key := fmt.Sprintf("token:%s:%d:%s:%d:%d", token, now.Year(), now.Month(), now.Day(), now.Hour())
-
-		if n, err := redisClient.GetCount(key); err == nil {
-			if n > 0 {
-				n, _ = redisClient.Decrement(key, 1)
-
-				SetHeaders(w, n)
-
-				log.WithFields(logrus.Fields{
-					"token": token,
-					"left":  n,
-				}).Debug("Tokens left")
-			} else {
-				log.WithFields(logrus.Fields{
-					"token": token,
-				}).Debug("No tokens left")
-
-				w.Header().Add("Content-type", "application/json")
-				w.WriteHeader(429)
-				w.Write([]byte(`{"error":"All Tokens Used", "code": 110}`))
-				return
-			}
-		} else {
-			redisClient.SetCount(key, int64(conf.API.RequestLimit), int64(conf.API.RequestLimitKeyExpiry))
-
-			SetHeaders(w, int64(conf.API.RequestLimit))
-
-			log.WithFields(logrus.Fields{
-				"token": token,
-				"left":  n,
-			}).Debug("Tokens reset")
-		}
-
-		h(w, r, ps)
+		//now := time.Now()
+		//token := r.Header.Get("Token")
+		//key := fmt.Sprintf("token:%s:%d:%s:%d:%d", token, now.Year(), now.Month(), now.Day(), now.Hour())
+		//
+		//if n, err := redisClient.GetCount(key); err == nil {
+		//    if n > 0 {
+		//        n, _ = redisClient.Decrement(key, 1)
+		//
+		//        SetHeaders(w, n)
+		//
+		//        log.WithFields(logrus.Fields{
+		//            "token": token,
+		//            "left":  n,
+		//        }).Debug("Tokens left")
+		//    } else {
+		//        log.WithFields(logrus.Fields{
+		//            "token": token,
+		//        }).Debug("No tokens left")
+		//
+		//        w.Header().Add("Content-type", "application/json")
+		//        w.WriteHeader(429)
+		//        w.Write([]byte(`{"error":"All Tokens Used", "code": 110}`))
+		//        return
+		//    }
+		//} else {
+		//    redisClient.SetCount(key, int64(conf.API.RequestLimit), int64(conf.API.RequestLimitKeyExpiry))
+		//
+		//    SetHeaders(w, int64(conf.API.RequestLimit))
+		//
+		//    log.WithFields(logrus.Fields{
+		//        "token": token,
+		//        "left":  n,
+		//    }).Debug("Tokens reset")
+		//}
+		//
+		//h(w, r, ps)
 	}
 }
 

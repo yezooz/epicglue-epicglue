@@ -82,6 +82,79 @@ func TestManager_Get(t *testing.T) {
 	assert.Nil(t, item)
 }
 
+func TestManager_All(t *testing.T) {
+	//now := time.Now()
+	//user := model.User{
+	//    ID:        1,
+	//    CreatedAt: time.Now(),
+	//}
+	//
+	//mock := r.NewMock()
+	//mock.On(r.Table("channel").Get(int64(1))).Return([]interface{}{
+	//    map[string]interface{}{
+	//        "id":          1,
+	//        "cmd":         "reddit --first 10 --sub images",
+	//        "group_name":  "reddit",
+	//        "is_active":   true,
+	//        "is_hidden":   false,
+	//        "min_refresh": 200,
+	//        "description": "some desc",
+	//        "created_at":  now,
+	//        "updated_at":  now,
+	//    },
+	//}, nil)
+	//mock.On(r.Table("channel").Get(int64(2))).Return([]interface{}{
+	//    map[string]interface{}{
+	//        "id":         2,
+	//        "cmd":        "reddit --first 10 --sub images",
+	//        "group_name": "reddit",
+	//        "is_active":  false,
+	//        "is_hidden":  true,
+	//        "created_at": now,
+	//    },
+	//}, nil)
+	//mock.On(r.Table("channel").Get(int64(3))).Return(nil, nil)
+	//
+	//ch, err := channel.NewChannelManager(mock, &user)
+	//if err != nil {
+	//    t.Fatal(err)
+	//}
+	//
+	//item, err := ch.Get(1)
+	//if err != nil {
+	//    t.Fatal(err)
+	//}
+	//
+	//assert.EqualValues(t, 1, item.ID)
+	//assert.Equal(t, "reddit --first 10 --sub images", item.Cmd)
+	//assert.Equal(t, "reddit", item.GroupName)
+	//assert.Equal(t, "some desc", *item.Description)
+	//assert.True(t, item.IsActive)
+	//assert.False(t, item.IsHidden)
+	//assert.Equal(t, now, item.CreatedAt)
+	//assert.Equal(t, now, *item.UpdatedAt)
+	//
+	//item, err = ch.Get(2)
+	//if err != nil {
+	//    t.Fatal(err)
+	//}
+	//
+	//assert.EqualValues(t, 2, item.ID)
+	//assert.Equal(t, "reddit --first 10 --sub images", item.Cmd)
+	//assert.Equal(t, "reddit", item.GroupName)
+	//assert.False(t, item.IsActive)
+	//assert.True(t, item.IsHidden)
+	//assert.Nil(t, item.Description)
+	//assert.Nil(t, item.UpdatedAt)
+	//
+	//item, err = ch.Get(3)
+	//if err != nil {
+	//    t.Fatal(err)
+	//}
+	//
+	//assert.Nil(t, item)
+}
+
 //func TestDefaultDataManager_Channels(t *testing.T) {
 //    //suffix := helpers.RandomString(8)
 //    //setup(suffix)

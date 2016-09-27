@@ -19,11 +19,7 @@ type Manager struct {
 	user    *model.User
 }
 
-func NewChannelManager(session r.QueryExecutor, user *model.User) (manager.Channel, error) {
-	if session == nil {
-		return nil, errors.New("Active session is required")
-	}
-
+func NewChannelManager(user *model.User) (manager.Channel, error) {
 	if user == nil {
 		return nil, errors.New("User is required")
 	}
@@ -64,7 +60,34 @@ func (m Manager) Get(channelID int64) (*model.Channel, error) {
 }
 
 func (m Manager) All() ([]model.Channel, error) {
-	panic("Not implemented")
+	res, err := r.Table(channelTableName).Filter(r.Or(
+		map[string]interface{}{
+			"user_id": nil,
+		},
+		map[string]interface{}{
+			"user_id": m.user.ID,
+		},
+	)).Run(m.session)
+
+	if err != nil {
+		log.Error(err.Error())
+		return nil, err
+	}
+
+	channels := []model.Channel{}
+	err = res.All(&channels)
+
+	if err != nil {
+		switch err {
+		case r.ErrEmptyResult:
+			return channels, nil
+		default:
+			log.Error(err.Error())
+			return nil, err
+		}
+	}
+
+	return channels, nil
 }
 
 func (m Manager) Create(channel model.Channel) (*model.Channel, error) {
