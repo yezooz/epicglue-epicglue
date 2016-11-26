@@ -14,7 +14,7 @@
 
 package main
 
-import "gitlab.com/epicglue/epicglue/client/cli/cmd"
+import "gitlab.com/epicglue/epicglue/clients/cli/cmd"
 
 func main() {
 	cmd.Execute()

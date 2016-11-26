@@ -4,10 +4,9 @@ import (
 	"fmt"
 	"github.com/spf13/cast"
 	"github.com/yezooz/null"
-	"gitlab.com/epicglue/common-cli/helpers"
-	"gitlab.com/epicglue/common-cli/helpers/enum/item_type"
-	"gitlab.com/epicglue/common-cli/helpers/enum/service"
-	"gitlab.com/epicglue/common-cli/model"
+	"gitlab.com/epicglue/epicglue/app/model"
+	"gitlab.com/epicglue/epicglue/app/model/enum/service"
+	"gitlab.com/epicglue/epicglue/importers/common/helpers"
 	"strings"
 )
 
